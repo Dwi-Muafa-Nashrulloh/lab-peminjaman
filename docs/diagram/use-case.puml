@@ -2,6 +2,7 @@
 left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
+skinparam linetype ortho
 
 actor "Mahasiswa" as MHS
 actor "Dosen Pengampu" as DSN
@@ -29,9 +30,4 @@ KLB --> UC08
 UC02 .> UC03 : <<include>>
 UC05 .> UC06 : <<include>>
 UC04 .> UC02 : <<extend>>
-
-note right of UC04
-  Hanya terjadi jika peminjaman
-  memuat laptop
-end note
 @enduml
