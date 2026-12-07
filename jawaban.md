@@ -77,3 +77,10 @@ setelah tanggal jatuh tempo. Asumsi ini perlu dikonfirmasi ke Bu H.
 | AC-02.4 | Peminjaman yang terlambat 12 hari (hitungan awal Rp51.000) | Laboran mencatat pengembalian | Denda tercatat Rp50.000, bukan Rp51.000 | Batas atas denda |
 
 Pembanding batas atas: terlambat 11 hari = Rp46.000 (belum terkena batas).
+
+## A5. Kebutuhan non-fungsional
+
+| ID | Jenis | Kebutuhan terukur | Cara mengukur |
+|---|---|---|---|
+| NF-01 | Kinerja | Halaman daftar alat tersedia harus tampil dalam 3 detik atau kurang untuk minimal 95% permintaan, pada sambungan seluler 4G, dengan hingga 50 pengguna mengakses bersamaan. | Uji beban dengan 50 pengguna virtual selama 5 menit; ambil persentil ke-95 waktu muat. |
+| NF-02 | Kebergunaan | Mahasiswa yang baru pertama kali memakai aplikasi harus dapat menyelesaikan pengajuan peminjaman dalam 2 menit atau kurang tanpa bantuan, dan halaman tampil tanpa gulir mendatar pada layar HP selebar 360 piksel. | Uji coba dengan 5 mahasiswa; minimal 4 dari 5 berhasil dalam 2 menit; periksa tampilan pada lebar 360 px. |
