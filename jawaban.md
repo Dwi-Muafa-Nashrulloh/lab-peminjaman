@@ -84,3 +84,30 @@ Pembanding batas atas: terlambat 11 hari = Rp46.000 (belum terkena batas).
 |---|---|---|---|
 | NF-01 | Kinerja | Halaman daftar alat tersedia harus tampil dalam 3 detik atau kurang untuk minimal 95% permintaan, pada sambungan seluler 4G, dengan hingga 50 pengguna mengakses bersamaan. | Uji beban dengan 50 pengguna virtual selama 5 menit; ambil persentil ke-95 waktu muat. |
 | NF-02 | Kebergunaan | Mahasiswa yang baru pertama kali memakai aplikasi harus dapat menyelesaikan pengajuan peminjaman dalam 2 menit atau kurang tanpa bantuan, dan halaman tampil tanpa gulir mendatar pada layar HP selebar 360 piksel. | Uji coba dengan 5 mahasiswa; minimal 4 dari 5 berhasil dalam 2 menit; periksa tampilan pada lebar 360 px. |
+
+## B3. Kalimat kebutuhan
+
+Kalimat 1 (buruk): "Sistem harus user friendly dan menampilkan alat yang
+tersedia secara real-time."
+Masalah: "user friendly" tidak terukur; "real-time" ambigu; dua kebutuhan
+dalam satu kalimat.
+
+| ID | Kalimat kebutuhan | Terkait |
+|----|-------------------|---------|
+| F-01.1 | Sistem harus menampilkan daftar alat beserta status tersedia atau dipinjam kepada mahasiswa. | US-01 |
+| F-01.2 | Ketika mahasiswa membuka daftar alat, sistem harus menampilkan status yang mencerminkan peminjaman dan pengembalian terbaru, dengan jeda tidak lebih dari 60 detik. | US-01 |
+| F-01.3 | Ketika mahasiswa membuka daftar alat pada layar HP selebar 360 piksel, sistem harus menampilkannya tanpa gulir mendatar. | US-01, NF-02 |
+| F-01.4 | Ketika mahasiswa membuka halaman daftar alat, sistem harus selesai memuatnya dalam 3 detik atau kurang untuk 95% permintaan. | NF-01 |
+
+Kalimat 2 (buruk): "Mahasiswa yang telat sebaiknya dikenai denda yang sesuai
+dan diblokir, dsb."
+Masalah: "sebaiknya" bukan kewajiban; "sesuai" dan "dsb." tidak terukur;
+denda dan blokir dicampur.
+
+| ID | Kalimat kebutuhan | Terkait |
+|----|-------------------|---------|
+| F-02.1 | Ketika laboran mencatat pengembalian alat yang melewati jatuh tempo, sistem harus menghitung denda Rp2.000 per hari untuk hari ke-1 sampai ke-3 dan Rp5.000 per hari mulai hari ke-4. | US-02, AC-02.2, AC-02.3 |
+| F-02.2 | Sistem harus membatasi total denda satu peminjaman paling banyak Rp50.000. | US-02, AC-02.4 |
+| F-02.3 | Ketika laboran mencatat pengembalian tepat waktu, sistem harus mencatat denda Rp0. | US-02, AC-02.1 |
+| F-02.4 | Selama mahasiswa masih memiliki peminjaman yang melewati jatuh tempo, sistem harus menolak pengajuan peminjaman baru dari mahasiswa tersebut. | US-01 |
+| F-02.5 | Jika mahasiswa yang diblokir mengajukan peminjaman, sistem harus menampilkan alasan penolakan dan alat yang masih terlambat. | US-01 |
