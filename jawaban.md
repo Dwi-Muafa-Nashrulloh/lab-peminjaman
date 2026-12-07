@@ -63,3 +63,17 @@ Catatan: US-01 sampai US-03 mewakili tiga peran berbeda (mahasiswa, laboran,
 kepala lab). US-04 dan US-05 melengkapi laboran dan dosen. TM-06 (pengingat
 jatuh tempo) belum dijadikan story karena kanalnya menunggu jawaban PL-03.
 US-05 bergantung pada jawaban PL-01 (mekanisme dan batas waktu persetujuan).
+
+## A4. Kriteria penerimaan US-02 (pencatatan denda saat pengembalian)
+
+Asumsi: denda dihitung per peminjaman dan "hari terlambat" adalah jumlah hari
+setelah tanggal jatuh tempo. Asumsi ini perlu dikonfirmasi ke Bu H.
+
+| ID | Diberikan | Ketika | Maka | Jenis |
+|---|---|---|---|---|
+| AC-02.1 | Peminjaman dengan jatuh tempo 10 Mei dan belum dikembalikan | Laboran mencatat pengembalian pada 10 Mei atau lebih awal | Denda tercatat Rp0 dan status peminjaman menjadi "dikembalikan" | Tepat waktu |
+| AC-02.2 | Peminjaman yang terlambat 3 hari | Laboran mencatat pengembalian | Denda tercatat Rp6.000 (3 x Rp2.000) | Batas tarif, hari ke-3 |
+| AC-02.3 | Peminjaman yang terlambat 4 hari | Laboran mencatat pengembalian | Denda tercatat Rp11.000 (Rp6.000 untuk 3 hari pertama + Rp5.000 hari ke-4) | Batas tarif, hari ke-4 |
+| AC-02.4 | Peminjaman yang terlambat 12 hari (hitungan awal Rp51.000) | Laboran mencatat pengembalian | Denda tercatat Rp50.000, bukan Rp51.000 | Batas atas denda |
+
+Pembanding batas atas: terlambat 11 hari = Rp46.000 (belum terkena batas).
