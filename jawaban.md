@@ -112,6 +112,24 @@ denda dan blokir dicampur.
 | F-02.4 | Selama mahasiswa masih memiliki peminjaman yang melewati jatuh tempo, sistem harus menolak pengajuan peminjaman baru dari mahasiswa tersebut. | US-01 |
 | F-02.5 | Jika mahasiswa yang diblokir mengajukan peminjaman, sistem harus menampilkan alasan penolakan dan alat yang masih terlambat. | US-01 |
 
+Catatan asumsi B3: batas 60 detik pada F-01.2 adalah asumsi tim, belum
+berasal dari wawancara, dan perlu dikonfirmasi ke Pak D dan N.
+
+Kebutuhan tambahan untuk story yang belum tercakup:
+
+| ID | Kalimat kebutuhan | Terkait |
+|----|-------------------|---------|
+| F-03.1 | Ketika kepala lab memilih satu bulan pada halaman rekap, sistem harus menampilkan daftar alat beserta jumlah peminjamannya pada bulan itu, diurutkan dari yang paling sering dipinjam. | US-03 |
+| F-03.2 | Sistem harus menghitung satu alat dalam satu peminjaman sebagai satu kali dipinjam, dan hanya memakai peminjaman berstatus disetujui atau dikembalikan. | US-03 |
+| F-04.1 | Ketika laboran membuka halaman pantauan, sistem harus menampilkan semua peminjaman yang belum dikembalikan beserta nama alat, nama dan NIM peminjam, dan tanggal jatuh tempo. | US-04 |
+| F-04.2 | Jika tanggal jatuh tempo suatu peminjaman sudah lewat dan alat belum dikembalikan, sistem harus menandainya terlambat beserta jumlah hari terlambat dan menampilkannya di urutan teratas. | US-04 |
+| F-05.1 | Ketika mahasiswa mengajukan peminjaman yang memuat laptop, sistem harus meminta persetujuan dosen pengampu dan mencatat status menunggu persetujuan. | US-05 |
+| F-05.2 | Ketika dosen pengampu menyetujui, sistem harus mengubah status menjadi disetujui dan memberi tahu mahasiswa. | US-05 |
+| F-05.3 | Ketika dosen pengampu menolak, sistem harus mengubah status menjadi ditolak dan memberi tahu mahasiswa. | US-05 |
+
+Belum diputuskan: batas waktu jawaban dosen dan tindakan bila dosen tidak
+menjawab (menunggu PL-01). Tidak ditulis sebagai kebutuhan sampai terjawab.
+
 ## B1. Diagram use case
 
 ![Diagram use case](docs/diagram/use-case.png)
