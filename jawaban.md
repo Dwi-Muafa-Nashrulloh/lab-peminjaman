@@ -111,3 +111,28 @@ denda dan blokir dicampur.
 | F-02.3 | Ketika laboran mencatat pengembalian tepat waktu, sistem harus mencatat denda Rp0. | US-02, AC-02.1 |
 | F-02.4 | Selama mahasiswa masih memiliki peminjaman yang melewati jatuh tempo, sistem harus menolak pengajuan peminjaman baru dari mahasiswa tersebut. | US-01 |
 | F-02.5 | Jika mahasiswa yang diblokir mengajukan peminjaman, sistem harus menampilkan alasan penolakan dan alat yang masih terlambat. | US-01 |
+
+## B1. Diagram use case
+
+![Diagram use case](docs/diagram/use-case.png)
+
+Sumber: docs/diagram/use-case.puml
+
+| UC | Nama | Aktor | Story |
+|----|------|-------|-------|
+| UC-01 | Melihat ketersediaan alat | Mahasiswa | US-01 |
+| UC-02 | Mengajukan peminjaman | Mahasiswa | US-01 |
+| UC-03 | Memeriksa aturan peminjaman | (di dalam sistem) | US-01 |
+| UC-04 | Menyetujui peminjaman laptop | Dosen Pengampu | US-05 |
+| UC-05 | Mencatat pengembalian alat | Laboran | US-02 |
+| UC-06 | Menghitung denda | (di dalam sistem) | US-02 |
+| UC-07 | Memantau peminjaman aktif dan terlambat | Laboran | US-04 |
+| UC-08 | Melihat rekap bulanan | Kepala Lab | US-03 |
+
+Alasan hubungan:
+- UC-02 «include» UC-03: setiap pengajuan selalu diperiksa terhadap aturan
+  (maksimal 3 alat, maksimal 7 hari, diblokir bila ada pinjaman terlambat).
+- UC-05 «include» UC-06: setiap pengembalian selalu menghitung denda
+  (Rp0 bila tepat waktu).
+- UC-04 «extend» UC-02: persetujuan dosen hanya terjadi bila peminjaman
+  memuat laptop; pengajuan tanpa laptop berjalan tanpa UC-04.
