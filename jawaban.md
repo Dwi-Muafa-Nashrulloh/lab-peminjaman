@@ -206,3 +206,17 @@ Pascakondisi:
   alat berstatus dipinjam.
 - Gagal atau ditolak: tidak ada alat yang berubah status, mahasiswa menerima
   alasan penolakan.
+
+## Tabel keterlacakan
+
+| Story | Kutipan | Temuan | Kriteria / kebutuhan | Use case | Kode / artefak |
+|---|---|---|---|---|---|
+| US-01 | W-02.1, W-02.2, W-03.1, W-03.4 | TM-04, TM-05, TM-07 | F-01.1 sampai F-01.4, F-02.4, F-02.5, NF-01, NF-02 | UC-01, UC-02, UC-03 | docs/api-pengajuan-peminjaman.md, db/skema.sql |
+| US-02 | W-01.4, W-03.3 | TM-03, TM-07 | AC-02.1 sampai AC-02.4, F-02.1 sampai F-02.3 | UC-05, UC-06 | src/denda.js, tests/denda.test.js |
+| US-03 | W-03.5 | TM-09 | belum ada kalimat kebutuhan | UC-08 | belum diimplementasikan |
+| US-04 | W-01.1, W-01.2, W-01.3 | TM-01, TM-02 | belum ada kalimat kebutuhan | UC-07 | belum diimplementasikan |
+| US-05 | W-03.2 | TM-08 | belum ada kalimat kebutuhan; menunggu PL-01 | UC-04 | skenario B2 (6a), API (202) |
+
+Catatan: TM-06 (pengingat jatuh tempo) belum menjadi story karena menunggu
+PL-03. US-03, US-04, dan US-05 belum memiliki kalimat kebutuhan F-xx; itu
+pekerjaan lanjutan.
