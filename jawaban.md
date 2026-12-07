@@ -48,3 +48,18 @@
 | PL-02 | Pak D (laboran) | "Pak, kalau ada alat yang dikembalikan dalam keadaan rusak, atau sampai sekarang tidak kembali, biasanya selama ini ditangani bagaimana?" | Aturan alat rusak/hilang, ada tidaknya ganti rugi, siapa yang memutuskan, seperti apa pemeriksaan "kondisi" saat pengembalian | TM-03 |
 
 Cadangan (tidak masuk penilaian): PL-03 untuk N, tentang kanal pengingat yang paling cepat dibaca (TM-06).
+
+## A3. User story
+
+| ID | User story | Prioritas | Alasan | Temuan |
+|---|---|---|---|---|
+| US-01 | Sebagai mahasiswa, saya ingin melihat alat yang tersedia dan mengajukan peminjaman dari HP, agar saya tidak datang ke lab dengan sia-sia. | Must | Ini inti aplikasi dan keluhan utama mahasiswa; tanpa ini sistem tidak berguna. | TM-04, TM-05, TM-07 |
+| US-02 | Sebagai laboran, saya ingin mencatat pengembalian alat beserta kondisinya dan denda yang dihitung otomatis, agar denda selalu sesuai aturan dan tidak salah hitung. | Must | Denda manual di buku rawan salah dan menjadi sumber sengketa. | TM-03, TM-07 |
+| US-03 | Sebagai kepala laboratorium, saya ingin rekap bulanan alat yang paling sering dipinjam, agar usulan pengadaan berdasarkan data. | Should | Penting, tetapi dipakai sebulan sekali dan peminjaman tetap berjalan tanpanya. | TM-09 |
+| US-04 | Sebagai laboran, saya ingin melihat tiap pagi daftar alat yang sedang dipinjam dan yang lewat jatuh tempo, agar saya tahu siapa memegang alat apa. | Must | Menjawab masalah alat tidak kembali dan pemegang tidak diketahui. | TM-01, TM-02 |
+| US-05 | Sebagai dosen pengampu, saya ingin menyetujui atau menolak permintaan peminjaman laptop mahasiswa saya, agar aturan laptop terpenuhi. | Must | Aturan wajib dari kepala lab; tanpa persetujuan, laptop tidak boleh dipinjam. | TM-08 |
+
+Catatan: US-01 sampai US-03 mewakili tiga peran berbeda (mahasiswa, laboran,
+kepala lab). US-04 dan US-05 melengkapi laboran dan dosen. TM-06 (pengingat
+jatuh tempo) belum dijadikan story karena kanalnya menunggu jawaban PL-03.
+US-05 bergantung pada jawaban PL-01 (mekanisme dan batas waktu persetujuan).
