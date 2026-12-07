@@ -237,3 +237,15 @@ Pascakondisi:
 
 Catatan: TM-06 (pengingat jatuh tempo) belum menjadi story karena menunggu
 PL-03.
+
+## Bagian C: lokasi berkas
+
+Bagian C dikerjakan sebagai berkas kode dan commit di repo ini, bukan di
+dokumen ini.
+
+| Soal | Berkas |
+|---|---|
+| C1 Skema | db/skema.sql |
+| C2 Kontrak API | docs/api-pengajuan-peminjaman.md |
+| C3 Fungsi dan test | src/denda.js dan tests/denda.test.js (npm test) |
+| C4 Commit dan PR | riwayat commit di branch docs/kebutuhan-awal dan docs/rapikan-akhir, deskripsi PR di docs/pr.md |
