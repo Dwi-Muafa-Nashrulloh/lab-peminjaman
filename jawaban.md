@@ -136,3 +136,20 @@ Alasan hubungan:
   (Rp0 bila tepat waktu).
 - UC-04 «extend» UC-02: persetujuan dosen hanya terjadi bila peminjaman
   memuat laptop; pengajuan tanpa laptop berjalan tanpa UC-04.
+
+## B5. Model domain
+
+![Model domain](docs/diagram/domain-model.png)
+
+Sumber: docs/diagram/domain-model.puml
+
+| Hubungan | Multiplisitas | Penjelasan |
+|----------|---------------|------------|
+| Mahasiswa - Peminjaman | 1 ke 0..* | Satu mahasiswa bisa punya banyak peminjaman |
+| Dosen - Peminjaman | 0..1 ke 0..* | Dosen penyetuju hanya ada bila peminjaman memuat laptop |
+| Staf - Peminjaman | 0..1 ke 0..* | Laboran pencatat terisi saat pengembalian dicatat |
+| Peminjaman - ItemPeminjaman | 1 ke 1..3 | Satu peminjaman berisi 1 sampai 3 alat (aturan Bu H) |
+| ItemPeminjaman - Alat | 0..* ke 1 | Satu alat bisa muncul di banyak item dari waktu ke waktu |
+
+Catatan: Peminjaman-ItemPeminjaman berupa komposisi. Model ini dasar skema C1:
+Peminjaman jadi tabel peminjaman, ItemPeminjaman jadi tabel peminjaman_items.

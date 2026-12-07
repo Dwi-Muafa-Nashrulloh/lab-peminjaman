@@ -1,0 +1,50 @@
+@startuml domain-model
+hide methods
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Mahasiswa {
+  nim : String
+  nama : String
+  email : String
+  noHp : String
+}
+class Dosen {
+  nidn : String
+  nama : String
+  email : String
+}
+class Staf {
+  idStaf : String
+  nama : String
+}
+class Alat {
+  kodeAlat : String
+  nama : String
+  jenis : String
+  status : String
+}
+class Peminjaman {
+  idPeminjaman : Integer
+  tanggalPengajuan : Date
+  tanggalJatuhTempo : Date
+  tanggalKembali : Date
+  status : String
+  totalDenda : Integer
+}
+class ItemPeminjaman {
+  kondisiKembali : String
+  catatan : String
+}
+
+Mahasiswa "1" -- "0..*" Peminjaman : mengajukan
+Dosen "0..1" -- "0..*" Peminjaman : menyetujui
+Staf "0..1" -- "0..*" Peminjaman : mencatat pengembalian
+Peminjaman "1" *-- "1..3" ItemPeminjaman : terdiri dari
+ItemPeminjaman "0..*" -- "1" Alat : merujuk
+
+note bottom of Peminjaman
+  Dosen wajib terisi bila ada alat berjenis laptop.
+  Denda dihitung per peminjaman (asumsi).
+end note
+@enduml
