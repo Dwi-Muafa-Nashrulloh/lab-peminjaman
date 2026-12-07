@@ -1,5 +1,6 @@
 @startuml aktivitas
 skinparam shadowing false
+skinparam linetype ortho
 
 |Mahasiswa|
 start

@@ -11,7 +11,7 @@ laboratorium komputer, dari wawancara sampai kode yang teruji:
   pertanyaan lanjutan PL-xx, user story US-01 sampai US-05 dengan prioritas
   MoSCoW, kriteria penerimaan AC-02.1 sampai AC-02.4, dan non-fungsional
   NF-01 dan NF-02.
-- Spesifikasi dan model (B): kalimat kebutuhan F-01.x dan F-02.x, diagram use
+- Spesifikasi dan model (B): kalimat kebutuhan F-01.x sampai F-05.x, diagram use
   case (dengan include dan extend), skenario UC-02, diagram aktivitas tiga
   swimlane, dan model domain. Sumber diagram (.puml) ikut di-commit.
 - Fondasi (C): db/skema.sql (peminjaman dan peminjaman_items), kontrak API
@@ -32,6 +32,7 @@ Keterlacakan: W-xx -> TM-xx -> US-xx -> AC / F -> UC -> test dan kode.
 ## Asumsi dan hal yang belum terjawab
 
 - Denda dihitung per peminjaman (perlu konfirmasi Bu H).
+- Batas 60 detik pada F-01.2 adalah asumsi tim, belum dari wawancara.
 - PL-01: mekanisme dan batas waktu persetujuan dosen.
 - PL-02: aturan alat rusak atau hilang.
 - PL-03 (cadangan): kanal pengingat jatuh tempo (TM-06 belum jadi story).

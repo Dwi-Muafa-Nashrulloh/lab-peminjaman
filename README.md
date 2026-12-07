@@ -1,19 +1,25 @@
 # Peminjaman Alat Laboratorium
 
-Proyek latihan analisis kebutuhan, perancangan sistem informasi, dan implementasi fondasi aplikasi web peminjaman alat laboratorium komputer. Repositori ini disusun bertahap dengan riwayat commit yang merekam proses analisis dari wawancara pemangku kepentingan hingga kode dan pengujian dasar.
+Latihan analisis sistem informasi dan proses bisnis untuk aplikasi web
+peminjaman alat laboratorium komputer (Arduino, sensor, kamera, laptop).
+Repo ini memuat kebutuhan, spesifikasi, model, dan fondasi kode yang teruji.
 
-## Struktur Folder
+## Mulai membaca
+- jawaban.md: seluruh jawaban (bagian A kebutuhan, B spesifikasi dan model)
+- docs/pr.md: deskripsi pull request
+- docs/api-pengajuan-peminjaman.md: kontrak API pengajuan peminjaman
+- db/skema.sql: skema tabel peminjaman dan peminjaman_items
+- src/denda.js dan tests/denda.test.js: perhitungan denda dan test-nya
 
-- `db/` — skema basis data
-- `docs/` — dokumentasi spesifikasi, kontrak API, dan deskripsi PR
-- `docs/diagram/` — sumber diagram PlantUML (`.puml`) dan hasil ekspornya (`.png`)
-- `src/` — kode sumber modul aplikasi
-- `tests/` — pengujian otomatis menggunakan Vitest
-- `jawaban.md` — dokumen jawaban utama
+## Struktur folder
+- db/ skema basis data
+- docs/ dokumen pendukung; docs/diagram/ sumber .puml dan gambar .png
+- src/ kode; tests/ test Vitest
 
-## Menjalankan Test
+## Menjalankan test
+    npm install
+    npm test
+Hasil yang diharapkan: 10 test lulus.
 
-```bash
-npm install
-npm test
-```
+## Keterlacakan
+Lihat tabel keterlacakan di akhir jawaban.md.

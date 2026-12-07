@@ -112,6 +112,24 @@ denda dan blokir dicampur.
 | F-02.4 | Selama mahasiswa masih memiliki peminjaman yang melewati jatuh tempo, sistem harus menolak pengajuan peminjaman baru dari mahasiswa tersebut. | US-01 |
 | F-02.5 | Jika mahasiswa yang diblokir mengajukan peminjaman, sistem harus menampilkan alasan penolakan dan alat yang masih terlambat. | US-01 |
 
+Catatan asumsi B3: batas 60 detik pada F-01.2 adalah asumsi tim, belum
+berasal dari wawancara, dan perlu dikonfirmasi ke Pak D dan N.
+
+Kebutuhan tambahan untuk story yang belum tercakup:
+
+| ID | Kalimat kebutuhan | Terkait |
+|----|-------------------|---------|
+| F-03.1 | Ketika kepala lab memilih satu bulan pada halaman rekap, sistem harus menampilkan daftar alat beserta jumlah peminjamannya pada bulan itu, diurutkan dari yang paling sering dipinjam. | US-03 |
+| F-03.2 | Sistem harus menghitung satu alat dalam satu peminjaman sebagai satu kali dipinjam, dan hanya memakai peminjaman berstatus disetujui atau dikembalikan. | US-03 |
+| F-04.1 | Ketika laboran membuka halaman pantauan, sistem harus menampilkan semua peminjaman yang belum dikembalikan beserta nama alat, nama dan NIM peminjam, dan tanggal jatuh tempo. | US-04 |
+| F-04.2 | Jika tanggal jatuh tempo suatu peminjaman sudah lewat dan alat belum dikembalikan, sistem harus menandainya terlambat beserta jumlah hari terlambat dan menampilkannya di urutan teratas. | US-04 |
+| F-05.1 | Ketika mahasiswa mengajukan peminjaman yang memuat laptop, sistem harus meminta persetujuan dosen pengampu dan mencatat status menunggu persetujuan. | US-05 |
+| F-05.2 | Ketika dosen pengampu menyetujui, sistem harus mengubah status menjadi disetujui dan memberi tahu mahasiswa. | US-05 |
+| F-05.3 | Ketika dosen pengampu menolak, sistem harus mengubah status menjadi ditolak dan memberi tahu mahasiswa. | US-05 |
+
+Belum diputuskan: batas waktu jawaban dosen dan tindakan bila dosen tidak
+menjawab (menunggu PL-01). Tidak ditulis sebagai kebutuhan sampai terjawab.
+
 ## B1. Diagram use case
 
 ![Diagram use case](docs/diagram/use-case.png)
@@ -206,3 +224,16 @@ Pascakondisi:
   alat berstatus dipinjam.
 - Gagal atau ditolak: tidak ada alat yang berubah status, mahasiswa menerima
   alasan penolakan.
+
+## Tabel keterlacakan
+
+| Story | Kutipan | Temuan | Kriteria / kebutuhan | Use case | Kode / artefak |
+|---|---|---|---|---|---|
+| US-01 | W-02.1, W-02.2, W-03.1, W-03.4 | TM-04, TM-05, TM-07 | F-01.1 sampai F-01.4, F-02.4, F-02.5, NF-01, NF-02 | UC-01, UC-02, UC-03 | docs/api-pengajuan-peminjaman.md, db/skema.sql |
+| US-02 | W-01.4, W-03.3 | TM-03, TM-07 | AC-02.1 sampai AC-02.4, F-02.1 sampai F-02.3 | UC-05, UC-06 | src/denda.js, tests/denda.test.js |
+| US-03 | W-03.5 | TM-09 | F-03.1, F-03.2 | UC-08 | belum diimplementasikan |
+| US-04 | W-01.1, W-01.2, W-01.3 | TM-01, TM-02 | F-04.1, F-04.2 | UC-07 | belum diimplementasikan |
+| US-05 | W-03.2 | TM-08 | F-05.1 sampai F-05.3; batas waktu menunggu PL-01 | UC-04 | skenario B2 (6a), API (202) |
+
+Catatan: TM-06 (pengingat jatuh tempo) belum menjadi story karena menunggu
+PL-03.
