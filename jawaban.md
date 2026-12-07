@@ -166,3 +166,43 @@ Jalur yang tercakup:
   peminjaman laptop (UC-04).
 - Pengembalian terlambat: denda dihitung sesuai F-02.1 dan F-02.2.
   Tepat waktu: denda Rp0 (F-02.3).
+
+## B2. Skenario use case: UC-02 Mengajukan peminjaman
+
+- Aktor utama: Mahasiswa
+- Aktor pendukung: Dosen Pengampu (hanya bila memuat laptop)
+- Prasyarat: Mahasiswa sudah login.
+- Pemicu: Mahasiswa memilih alat dan menekan tombol "Ajukan peminjaman".
+
+Alur utama:
+1. Mahasiswa membuka daftar alat.
+2. Sistem menampilkan alat beserta status tersedia atau dipinjam.
+3. Mahasiswa memilih alat dan lama pinjam.
+4. Mahasiswa mengajukan peminjaman.
+5. Sistem memeriksa aturan peminjaman (UC-03).
+6. Sistem memeriksa apakah pilihan memuat laptop. Tidak ada laptop.
+7. Sistem mencatat peminjaman berstatus disetujui dan menghitung tanggal
+   jatuh tempo.
+8. Sistem menampilkan konfirmasi beserta tanggal jatuh tempo.
+
+Alur alternatif:
+- 3a. Mahasiswa memilih lebih dari 3 alat (W-03.1): sistem menolak pilihan
+  dan meminta mahasiswa mengurangi alat. Kembali ke langkah 3.
+- 3b. Mahasiswa memilih lama pinjam lebih dari 7 hari (W-03.1): sistem
+  menolak dan meminta mahasiswa mengubah lama pinjam. Kembali ke langkah 3.
+- 3c. Alat yang dipilih sedang dipinjam (W-02.1): sistem memberi tahu alat
+  tidak tersedia. Kembali ke langkah 3.
+- 5a. Mahasiswa masih punya pinjaman terlambat (W-03.4): sistem menolak
+  pengajuan, menampilkan alasan dan alat yang terlambat (F-02.4, F-02.5).
+  Use case berakhir tanpa peminjaman.
+- 6a. Pilihan memuat laptop (W-03.2): sistem mencatat status "menunggu
+  persetujuan" dan meminta persetujuan dosen pengampu (UC-04).
+  - 6a.1 Dosen menyetujui: lanjut ke langkah 7.
+  - 6a.2 Dosen menolak: sistem mencatat status "ditolak" dan memberi tahu
+    mahasiswa. Use case berakhir.
+
+Pascakondisi:
+- Berhasil: peminjaman tercatat dengan status disetujui, item alat tersimpan,
+  alat berstatus dipinjam.
+- Gagal atau ditolak: tidak ada alat yang berubah status, mahasiswa menerima
+  alasan penolakan.
