@@ -1,1 +1,86 @@
 # Jawaban: Peminjaman Alat Laboratorium
+
+## Kode kutipan wawancara
+
+| Kode | Narasumber | Isi ringkas |
+|---|---|---|
+| W-01.1 | Pak D | Peminjaman masih dicatat di buku |
+| W-01.2 | Pak D | Alat sering tidak kembali, pemegangnya tidak diketahui |
+| W-01.3 | Pak D | Tiap pagi perlu daftar alat yang dipinjam dan yang lewat jatuh tempo |
+| W-01.4 | Pak D | Saat alat kembali, laboran memeriksa kondisi dan mencatat denda |
+| W-02.1 | N | Datang ke lab, alat ternyata sedang dipinjam orang lain |
+| W-02.2 | N | Ingin lihat alat tersedia dan mengajukan pinjaman dari HP |
+| W-02.3 | N | Ingin diingatkan sehari sebelum jatuh tempo |
+| W-03.1 | Bu H | Maksimal 3 alat per peminjaman, paling lama 7 hari |
+| W-03.2 | Bu H | Laptop hanya boleh dipinjam jika disetujui dosen pengampu |
+| W-03.3 | Bu H | Denda Rp2.000/hari (hari 1-3), Rp5.000/hari (mulai hari ke-4), maks Rp50.000 per peminjaman |
+| W-03.4 | Bu H | Mahasiswa yang punya pinjaman terlambat tidak boleh meminjam lagi |
+| W-03.5 | Bu H | Tiap akhir bulan perlu rekap alat yang paling sering dipinjam |
+
+## A1. Pemangku kepentingan
+
+| Pemangku kepentingan | Masalah / kepentingan | Sumber |
+|---|---|---|
+| Laboran (Pak D) | Tidak tahu siapa memegang alat yang tidak kembali; perlu pantauan harian alat dipinjam dan terlambat; memeriksa kondisi dan mencatat denda saat pengembalian | W-01.1, W-01.2, W-01.3, W-01.4 |
+| Mahasiswa (N) | Datang sia-sia karena alat sedang dipinjam; ingin melihat ketersediaan dan mengajukan dari HP; ingin diingatkan sebelum jatuh tempo agar tidak kena denda | W-02.1, W-02.2, W-02.3 |
+| Kepala laboratorium (Bu H) | Menetapkan aturan peminjaman, denda, dan pemblokiran; butuh rekap bulanan alat paling sering dipinjam untuk usulan pengadaan | W-03.1, W-03.3, W-03.4, W-03.5 |
+| Dosen pengampu (tidak diwawancarai) | Memberi persetujuan sebelum mahasiswa boleh meminjam laptop | W-03.2 (disebut Bu H) |
+
+## Temuan
+
+| Kode | Temuan | Sumber | Status |
+|---|---|---|---|
+| TM-01 | Pencatatan manual di buku; alat tidak kembali dan pemegangnya tidak terlacak | W-01.1, W-01.2 | Jelas |
+| TM-02 | Laboran butuh pantauan harian: alat dipinjam dan lewat jatuh tempo | W-01.3 | Jelas |
+| TM-03 | Pemeriksaan kondisi dan denda saat pengembalian dicatat manual; aturan alat rusak/hilang belum ada | W-01.4, W-03.3 | Belum lengkap, lihat PL-02 |
+| TM-04 | Mahasiswa tidak tahu ketersediaan alat sebelum datang | W-02.1 | Jelas |
+| TM-05 | Mahasiswa ingin mengajukan peminjaman dari HP | W-02.2 | Jelas |
+| TM-06 | Mahasiswa lupa jatuh tempo sehingga terkena denda; kanal pengingat belum ditentukan | W-02.3 | Belum lengkap, lihat PL-03 (cadangan) |
+| TM-07 | Aturan peminjaman: maks 3 alat, maks 7 hari, diblokir bila ada pinjaman terlambat; denda bertarif dan berbatas | W-03.1, W-03.3, W-03.4 | Jelas, kecuali denda per alat atau per peminjaman |
+| TM-08 | Peminjaman laptop butuh persetujuan dosen; mekanisme dan batas waktunya belum jelas | W-03.2 | Belum lengkap, lihat PL-01 |
+| TM-09 | Kepala lab butuh rekap bulanan alat paling sering dipinjam | W-03.5 | Jelas |
+
+## A2. Pertanyaan lanjutan
+
+| Kode | Ditujukan ke | Pertanyaan (terbuka) | Informasi yang digali | Terkait |
+|---|---|---|---|---|
+| PL-01 | Bu H (kepala lab) | "Bu, bisa diceritakan bagaimana biasanya dosen memberi persetujuan kalau mahasiswa mau pinjam laptop, dan kira-kira berapa lama mahasiswa menunggu jawabannya?" | Cara persetujuan, batas waktu, dosen mana yang dipilih bila mahasiswa punya banyak mata kuliah, dan apa yang terjadi bila dosen belum menjawab | TM-08 |
+| PL-02 | Pak D (laboran) | "Pak, kalau ada alat yang dikembalikan dalam keadaan rusak, atau sampai sekarang tidak kembali, biasanya selama ini ditangani bagaimana?" | Aturan alat rusak/hilang, ada tidaknya ganti rugi, siapa yang memutuskan, seperti apa pemeriksaan "kondisi" saat pengembalian | TM-03 |
+
+Cadangan (tidak masuk penilaian): PL-03 untuk N, tentang kanal pengingat yang paling cepat dibaca (TM-06).
+
+## A3. User story
+
+| ID | User story | Prioritas | Alasan | Temuan |
+|---|---|---|---|---|
+| US-01 | Sebagai mahasiswa, saya ingin melihat alat yang tersedia dan mengajukan peminjaman dari HP, agar saya tidak datang ke lab dengan sia-sia. | Must | Ini inti aplikasi dan keluhan utama mahasiswa; tanpa ini sistem tidak berguna. | TM-04, TM-05, TM-07 |
+| US-02 | Sebagai laboran, saya ingin mencatat pengembalian alat beserta kondisinya dan denda yang dihitung otomatis, agar denda selalu sesuai aturan dan tidak salah hitung. | Must | Denda manual di buku rawan salah dan menjadi sumber sengketa. | TM-03, TM-07 |
+| US-03 | Sebagai kepala laboratorium, saya ingin rekap bulanan alat yang paling sering dipinjam, agar usulan pengadaan berdasarkan data. | Should | Penting, tetapi dipakai sebulan sekali dan peminjaman tetap berjalan tanpanya. | TM-09 |
+| US-04 | Sebagai laboran, saya ingin melihat tiap pagi daftar alat yang sedang dipinjam dan yang lewat jatuh tempo, agar saya tahu siapa memegang alat apa. | Must | Menjawab masalah alat tidak kembali dan pemegang tidak diketahui. | TM-01, TM-02 |
+| US-05 | Sebagai dosen pengampu, saya ingin menyetujui atau menolak permintaan peminjaman laptop mahasiswa saya, agar aturan laptop terpenuhi. | Must | Aturan wajib dari kepala lab; tanpa persetujuan, laptop tidak boleh dipinjam. | TM-08 |
+
+Catatan: US-01 sampai US-03 mewakili tiga peran berbeda (mahasiswa, laboran,
+kepala lab). US-04 dan US-05 melengkapi laboran dan dosen. TM-06 (pengingat
+jatuh tempo) belum dijadikan story karena kanalnya menunggu jawaban PL-03.
+US-05 bergantung pada jawaban PL-01 (mekanisme dan batas waktu persetujuan).
+
+## A4. Kriteria penerimaan US-02 (pencatatan denda saat pengembalian)
+
+Asumsi: denda dihitung per peminjaman dan "hari terlambat" adalah jumlah hari
+setelah tanggal jatuh tempo. Asumsi ini perlu dikonfirmasi ke Bu H.
+
+| ID | Diberikan | Ketika | Maka | Jenis |
+|---|---|---|---|---|
+| AC-02.1 | Peminjaman dengan jatuh tempo 10 Mei dan belum dikembalikan | Laboran mencatat pengembalian pada 10 Mei atau lebih awal | Denda tercatat Rp0 dan status peminjaman menjadi "dikembalikan" | Tepat waktu |
+| AC-02.2 | Peminjaman yang terlambat 3 hari | Laboran mencatat pengembalian | Denda tercatat Rp6.000 (3 x Rp2.000) | Batas tarif, hari ke-3 |
+| AC-02.3 | Peminjaman yang terlambat 4 hari | Laboran mencatat pengembalian | Denda tercatat Rp11.000 (Rp6.000 untuk 3 hari pertama + Rp5.000 hari ke-4) | Batas tarif, hari ke-4 |
+| AC-02.4 | Peminjaman yang terlambat 12 hari (hitungan awal Rp51.000) | Laboran mencatat pengembalian | Denda tercatat Rp50.000, bukan Rp51.000 | Batas atas denda |
+
+Pembanding batas atas: terlambat 11 hari = Rp46.000 (belum terkena batas).
+
+## A5. Kebutuhan non-fungsional
+
+| ID | Jenis | Kebutuhan terukur | Cara mengukur |
+|---|---|---|---|
+| NF-01 | Kinerja | Halaman daftar alat tersedia harus tampil dalam 3 detik atau kurang untuk minimal 95% permintaan, pada sambungan seluler 4G, dengan hingga 50 pengguna mengakses bersamaan. | Uji beban dengan 50 pengguna virtual selama 5 menit; ambil persentil ke-95 waktu muat. |
+| NF-02 | Kebergunaan | Mahasiswa yang baru pertama kali memakai aplikasi harus dapat menyelesaikan pengajuan peminjaman dalam 2 menit atau kurang tanpa bantuan, dan halaman tampil tanpa gulir mendatar pada layar HP selebar 360 piksel. | Uji coba dengan 5 mahasiswa; minimal 4 dari 5 berhasil dalam 2 menit; periksa tampilan pada lebar 360 px. |
