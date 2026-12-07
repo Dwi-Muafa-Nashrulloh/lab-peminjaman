@@ -1,0 +1,18 @@
+# dependensi
+node_modules/
+
+# handoff dan catatan agent (lokal, tidak dipublikasikan)
+AGENTS.md
+agent.md
+soal.md
+catatan/
+.agent/
+.agents/
+.gemini/
+.claude/
+.cursor/
+
+# lainnya
+.env
+.DS_Store
+Thumbs.db
