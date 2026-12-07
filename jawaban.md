@@ -153,3 +153,16 @@ Sumber: docs/diagram/domain-model.puml
 
 Catatan: Peminjaman-ItemPeminjaman berupa komposisi. Model ini dasar skema C1:
 Peminjaman jadi tabel peminjaman, ItemPeminjaman jadi tabel peminjaman_items.
+
+## B4. Diagram aktivitas
+
+![Diagram aktivitas](docs/diagram/aktivitas.png)
+
+Sumber: docs/diagram/aktivitas.puml
+
+Jalur yang tercakup:
+- Utama: pengajuan, pemeriksaan aturan, penyerahan, pengembalian, denda.
+- Pengajuan ditolak: aturan tidak terpenuhi (UC-03) atau dosen menolak
+  peminjaman laptop (UC-04).
+- Pengembalian terlambat: denda dihitung sesuai F-02.1 dan F-02.2.
+  Tepat waktu: denda Rp0 (F-02.3).
