@@ -1,0 +1,37 @@
+@startuml use-case
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Mahasiswa" as MHS
+actor "Dosen Pengampu" as DSN
+actor "Laboran" as LBR
+actor "Kepala Lab" as KLB
+
+rectangle "Sistem Peminjaman Alat Laboratorium" {
+  usecase "UC-01\nMelihat ketersediaan alat" as UC01
+  usecase "UC-02\nMengajukan peminjaman" as UC02
+  usecase "UC-03\nMemeriksa aturan peminjaman" as UC03
+  usecase "UC-04\nMenyetujui peminjaman laptop" as UC04
+  usecase "UC-05\nMencatat pengembalian alat" as UC05
+  usecase "UC-06\nMenghitung denda" as UC06
+  usecase "UC-07\nMemantau peminjaman aktif\ndan terlambat" as UC07
+  usecase "UC-08\nMelihat rekap bulanan" as UC08
+}
+
+MHS --> UC01
+MHS --> UC02
+DSN --> UC04
+LBR --> UC05
+LBR --> UC07
+KLB --> UC08
+
+UC02 .> UC03 : <<include>>
+UC05 .> UC06 : <<include>>
+UC04 .> UC02 : <<extend>>
+
+note right of UC04
+  Hanya terjadi jika peminjaman
+  memuat laptop
+end note
+@enduml

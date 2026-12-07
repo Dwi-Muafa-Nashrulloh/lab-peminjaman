@@ -1,0 +1,58 @@
+@startuml aktivitas
+skinparam shadowing false
+
+|Mahasiswa|
+start
+:Membuka daftar alat;
+:Memilih alat (maks 3) dan lama pinjam (maks 7 hari);
+:Mengajukan peminjaman;
+
+|Sistem|
+:Memeriksa aturan peminjaman;
+if (Aturan terpenuhi?) then (tidak)
+  :Menolak pengajuan dan menampilkan alasan;
+  |Mahasiswa|
+  :Menerima pemberitahuan penolakan;
+  stop
+else (ya)
+endif
+
+|Sistem|
+if (Memuat laptop?) then (ya)
+  :Meminta persetujuan dosen pengampu;
+  if (Dosen menyetujui?) then (tidak)
+    :Menolak pengajuan dan menampilkan alasan;
+    |Mahasiswa|
+    :Menerima pemberitahuan penolakan;
+    stop
+  else (ya)
+  endif
+else (tidak)
+endif
+
+|Sistem|
+:Mencatat peminjaman berstatus disetujui;
+:Memberi tahu mahasiswa;
+
+|Laboran|
+:Menyerahkan alat ke mahasiswa;
+
+|Mahasiswa|
+:Memakai alat;
+:Mengembalikan alat ke lab;
+
+|Laboran|
+:Memeriksa kondisi alat;
+:Mencatat pengembalian;
+
+|Sistem|
+:Menghitung hari terlambat;
+if (Terlambat?) then (ya)
+  :Menghitung denda (maks Rp50.000);
+  :Menampilkan denda ke laboran dan mahasiswa;
+else (tidak)
+  :Mencatat denda Rp0;
+endif
+:Menyimpan status peminjaman "dikembalikan";
+stop
+@enduml
